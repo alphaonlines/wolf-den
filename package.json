@@ -1,0 +1,20 @@
+{
+  "name": "wolf-den",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run dev:web\" \"npm run dev:socket\"",
+    "dev:web": "npm run dev --workspace=apps/web",
+    "dev:socket": "npm run dev --workspace=apps/socket",
+    "build": "npm run build --workspace=apps/web",
+    "db:push": "npm run db:push --workspace=apps/web",
+    "db:studio": "npm run db:studio --workspace=apps/web"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
